@@ -1,6 +1,7 @@
-﻿"""
+"""
 Abdurrahman Assegaf - Master Portfolio & AI Research Hub
-Streamlit Cloud Web Application for My-Porfolio
+Ultra-Modern Glassmorphic Dark UI with Embedded AI Assistant
+Streamlit Cloud Web Application
 """
 
 import streamlit as st
@@ -8,10 +9,11 @@ import numpy as np
 import os
 import sys
 import time
+import base64
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 
-# Page Configuration
+# Set Page Config
 st.set_page_config(
     page_title="Abdurrahman Assegaf | Portfolio & AI Research Hub",
     page_icon="🧠",
@@ -19,18 +21,102 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# --- INJECT PREMIUM GLASSMORPHIC STYLING (CSS) ---
+st.markdown("""
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+  
+  html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+  }
+  
+  .stApp {
+    background-color: #080c14 !important;
+    background-image: 
+      radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 90% 15%, rgba(139, 92, 246, 0.12) 0%, transparent 45%),
+      radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.1) 0%, transparent 50%) !important;
+    color: #f8fafc !important;
+  }
+
+  .glass-card {
+    background: rgba(18, 24, 38, 0.75) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 16px !important;
+    padding: 24px !important;
+    backdrop-filter: blur(16px) !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #8b5cf6 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 9999px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: #34d399;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #10b981;
+    display: inline-block;
+  }
+
+  .stButton>button {
+    background: #3b82f6 !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    border-radius: 10px !important;
+    border: none !important;
+    padding: 10px 22px !important;
+    box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4) !important;
+    transition: all 0.25s ease !important;
+  }
+
+  .stButton>button:hover {
+    background: #2563eb !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 25px rgba(37, 99, 235, 0.6) !important;
+  }
+
+  .terminal-box {
+    background: #0d1322 !important;
+    border: 1px solid rgba(59, 130, 246, 0.35) !important;
+    border-radius: 14px !important;
+    padding: 18px 22px !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.84rem !important;
+    color: #cbd5e1 !important;
+    line-height: 1.6 !important;
+  }
+
+  [data-testid="stSidebar"] {
+    background-color: #0b0f19 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  }
+</style>
+""", unsafe_allow_html=True)
+
 # ARC Color Palette for Matplotlib
 ARC_CMAP = mcolors.ListedColormap([
-    "#000000",  # 0: Black
-    "#0074D9",  # 1: Blue
-    "#FF4136",  # 2: Red
-    "#2ECC40",  # 3: Green
-    "#FFDC00",  # 4: Yellow
-    "#AAAAAA",  # 5: Grey
-    "#F012BE",  # 6: Magenta
-    "#FF851B",  # 7: Orange
-    "#7FDBFF",  # 8: Azure
-    "#870C25"   # 9: Maroon
+    "#000000", "#0074D9", "#FF4136", "#2ECC40", "#FFDC00",
+    "#AAAAAA", "#F012BE", "#FF851B", "#7FDBFF", "#870C25"
 ])
 ARC_NORM = mcolors.BoundaryNorm(boundaries=list(range(11)), ncolors=10)
 
@@ -49,79 +135,246 @@ def render_grid(grid_array: np.ndarray, title: str = ""):
     plt.tight_layout()
     return fig
 
-# --- SIDEBAR PROFILE ---
-st.sidebar.markdown("## 👨‍💻 Abdurrahman Assegaf")
-st.sidebar.caption("*(Aman Segavo)*")
-
-profile_img_path = os.path.join(os.path.dirname(__file__), "01_Profil_dan_Biodata", "profile.jpg")
+# Load Profile Image
+profile_img_path = os.path.join(os.path.dirname(__file__), "profile.jpg")
+profile_base64 = ""
 if os.path.exists(profile_img_path):
-    st.sidebar.image(profile_img_path, width=190)
+    with open(profile_img_path, "rb") as img_f:
+        profile_base64 = base64.b64encode(img_f.read()).decode("utf-8")
 
-st.sidebar.markdown("🟢 **Status:** *Open to Work (Full-Time)*")
-st.sidebar.markdown("📍 **Lokasi:** Palembang, Sumatera Selatan")
-st.sidebar.markdown("🎓 **Pendidikan:** S1 Sains Data (Semester 5) - Univ. Terbuka")
-st.sidebar.markdown("---")
-st.sidebar.markdown("### 📱 Kontak & Jejaring:")
-st.sidebar.markdown("📧 [amanshop328@gmail.com](mailto:amanshop328@gmail.com)")
-st.sidebar.markdown("💬 [WhatsApp (+62 896-5447-1125)](https://wa.me/6289654471125)")
-st.sidebar.markdown("💼 [LinkedIn Profile](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/)")
-st.sidebar.markdown("🐙 [GitHub @AmanSegavo](https://github.com/AmanSegavo)")
-st.sidebar.markdown("📊 [Kaggle Profile](https://www.kaggle.com/amansegavo)")
+# --- SIDEBAR ---
+with st.sidebar:
+    if profile_base64:
+        st.markdown(f"""
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div style="
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 12px;
+            padding: 4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4, #8b5cf6);
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          ">
+            <img src="data:image/jpeg;base64,{profile_base64}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid #080c14;">
+          </div>
+          <h3 style="margin: 0; color: #ffffff; font-weight: 800; font-size: 1.15rem;">Abdurrahman Assegaf</h3>
+          <p style="color: #94a3b8; font-size: 0.8rem; margin: 2px 0 0;">(Aman Segavo)</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-# --- MAIN TABS ---
-tab_home, tab_arc, tab_projects, tab_certs, tab_cv, tab_ai = st.tabs([
-    "🏠 Beranda & Profil",
+    st.markdown("""
+    <div class="status-pill" style="width: 100%; justify-content: center;">
+      <span class="pulse-dot"></span>
+      <span>Open for Full-Time Hire</span>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.markdown("📍 **Domisili:** Palembang, Sumatera Selatan")
+    st.markdown("🎓 **Pendidikan:** S1 Sains Data (Semester 5) - Univ. Terbuka")
+    st.markdown("---")
+    st.markdown("### 📱 Hubungi Langsung:")
+    st.markdown("📧 [amanshop328@gmail.com](mailto:amanshop328@gmail.com)")
+    st.markdown("💬 [WhatsApp (+62 896-5447-1125)](https://wa.me/6289654471125)")
+    st.markdown("💼 [LinkedIn Profile](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/)")
+    st.markdown("🐙 [GitHub @AmanSegavo](https://github.com/AmanSegavo)")
+    st.markdown("📊 [Kaggle Profile](https://www.kaggle.com/amansegavo)")
+
+# --- MAIN HERO BANNER ---
+col_h1, col_h2 = st.columns([1.6, 1.4])
+with col_h1:
+    st.markdown("""
+    <div class="status-pill">
+      <span class="pulse-dot"></span>
+      <span>Terbuka untuk Peluang Kerja (Full-Time / Onsite / Remote)</span>
+    </div>
+    <h1 style="font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 12px;">
+      Membangun Masa Depan dengan <br>
+      <span class="text-gradient">Data Science &amp; Neuro-Symbolic AI</span>
+    </h1>
+    <p style="color: #94a3b8; font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
+      Mahasiswa aktif S1 Sains Data (Semester 5) Universitas Terbuka Palembang dengan keahlian riset 
+      penalaran AI spasial (<em>ARC Prize 2026 Dual-System Solver</em>), analisis big data sosio-ekonomi (75+ dataset BPS Sumsel), 
+      dan rekayasa sistem informasi. Berpengalaman sebagai Tenaga Pengajar &amp; IT Support di Adz-Dzikro (Sept 2025 – Juli 2026).
+    </p>
+    """, unsafe_allow_html=True)
+
+with col_h2:
+    st.markdown("""
+    <div class="terminal-box">
+      <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <span style="width:10px; height:10px; border-radius:50%; background:#ef4444; display:inline-block;"></span>
+        <span style="width:10px; height:10px; border-radius:50%; background:#f59e0b; display:inline-block;"></span>
+        <span style="width:10px; height:10px; border-radius:50%; background:#10b981; display:inline-block;"></span>
+      </div>
+      <p style="margin:0; color:#38bdf8;"><strong>aman@ai-core:~/arc-prize-2026</strong></p>
+      <p style="margin:4px 0; color:#64748b;"># Initializing Dual-System Neuro-Symbolic Solver</p>
+      <p style="margin:4px 0; color:#cbd5e1;">$ from src.dsl.primitives import apply_gravity, fill_enclosed</p>
+      <p style="margin:4px 0; color:#4ade80;">✔ System 1 Symbolic Filter: 6.25% instant solve (0ms hallucination)</p>
+      <p style="margin:4px 0; color:#38bdf8;">✔ System 2 Reflexion Loop: Synthesizing verified DSL programs</p>
+      <p style="margin:4px 0; color:#f59e0b;">✔ Big Data Sumsel: 75+ Datasets (Rp 15.04 T Modeled)</p>
+      <p style="margin:4px 0; color:#c084fc;">✔ Active Status: 100% Available for Immediate Full-Time Roles</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+# STATS BAR
+st.markdown("""
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 32px; padding: 20px; background: rgba(18, 24, 38, 0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; text-align: center;">
+  <div>
+    <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8;">7+</div>
+    <div style="font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Sertifikasi Resmi</div>
+  </div>
+  <div>
+    <div style="font-size: 1.8rem; font-weight: 800; color: #06b6d4;">75+</div>
+    <div style="font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Dataset BPS Dianalisis</div>
+  </div>
+  <div>
+    <div style="font-size: 1.8rem; font-weight: 800; color: #8b5cf6;">12+</div>
+    <div style="font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">DSL Spasial Primitives</div>
+  </div>
+  <div>
+    <div style="font-size: 1.8rem; font-weight: 800; color: #10b981;">100%</div>
+    <div style="font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Kesiapan Kerja Full-Time</div>
+  </div>
+</div>
+""", unsafe_allow_html=True)
+
+# --- NAVIGATION TABS ---
+tab_ai, tab_arc, tab_projects, tab_certs, tab_cv = st.tabs([
+    "🤖 Tanya AI Assistant (Online RAG)",
     "🧠 AI Reasoning Lab (ARC-AGI)",
     "📁 Proyek & Riset",
     "🏆 Sertifikasi Resmi",
-    "📄 Curriculum Vitae (ATS)",
-    "🤖 Tanya AI Assistant"
+    "📄 Curriculum Vitae (ATS)"
 ])
 
 # ==========================================
-# 1. BERANDA & PROFIL
+# 1. TANYA AI ASSISTANT
 # ==========================================
-with tab_home:
-    col_h1, col_h2 = st.columns([1.8, 1.2])
-    with col_h1:
-        st.markdown("# Abdurrahman Assegaf")
-        st.markdown("### 🚀 Data Scientist & Neuro-Symbolic AI Researcher")
-        st.markdown(
-            "Mahasiswa aktif S1 Sains Data (Semester 5) di Universitas Terbuka Palembang dengan pengalaman riset "
-            "pada penalaran AI spasial (*ARC Prize 2026 Dual-System Solver*), analisis big data sosio-ekonomi regional (75+ dataset BPS Sumsel), "
-            "dan rekayasa sistem informasi. Memiliki rekam jejak sebagai Tenaga Pengajar & IT Support di Pondok Pesantren Adz-Dzikro (Sept 2025 – Juli 2026). "
-            "**100% siap bekerja secara Full-Time (Onsite Palembang / Remote / Hybrid).**"
-        )
-        st.info("💡 **Jadwal Kuliah Fleksibel:** Sistem perkuliahan PJJ / Online Jarak Jauh di UT memungkinkan dedikasi 100% pada jam operasional kerja perusahaan.")
-    
-    with col_h2:
-        st.markdown("### 📊 Statistik Kompetensi")
-        st.metric("Sertifikasi Resmi Terverifikasi", "7+ Kredensial")
-        st.metric("Dataset Big Data Dianalisis", "75+ Dataset Resmi BPS")
-        st.metric("Primitif Spasial DSL", "12+ Operator Deterministik")
-        st.metric("Kesiapan Kerja Full-Time", "100% (Segera)")
+with tab_ai:
+    st.markdown("""
+    <div class="glass-card">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <h3 style="margin:0; font-size: 1.25rem; color: #ffffff;">🤖 Aman AI Assistant (Antigravity &amp; Live RAG)</h3>
+        <span style="padding: 4px 12px; border-radius: 9999px; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #34d399; font-size: 0.78rem; font-weight: 700;">
+          🟢 Online &bull; Live Knowledge Base
+        </span>
+      </div>
+      <p style="color: #94a3b8; font-size: 0.88rem; margin-bottom: 18px;">
+        Asisten AI yang dilatih dengan seluruh data portofolio, naskah riset ARC Prize 2026, analisis big data Sumsel, dan berkas CV Abdurrahman Assegaf.
+      </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    st.markdown("---")
-    st.markdown("### 🛠️ Keahlian Teknis (Tech Stack)")
-    c_s1, c_s2, c_s3 = st.columns(3)
-    with c_s1:
-        st.markdown("#### 🧠 AI & Data Science (95%)")
-        st.write("• Python (NumPy, SciPy, Pandas, Scikit-Learn)")
-        st.write("• Neuro-Symbolic DSL Program Synthesis")
-        st.write("• Kaggle Benchmarks SDK/CLI (`kaggle-benchmarks`)")
-        st.write("• Big Data Analytics & Regresi Panel")
-    with c_s2:
-        st.markdown("#### 💻 Web & Software Dev (92%)")
-        st.write("• Python (Django, Streamlit)")
-        st.write("• PHP (Laravel, CodeIgniter)")
-        st.write("• HTML5, CSS3, JavaScript ES6+")
-        st.write("• MySQL, SQLite, SQL Server, Git/GitHub")
-    with c_s3:
-        st.markdown("#### 🛠️ IT Infrastructure (96%)")
-        st.write("• LAN/WLAN Networking & Wi-Fi Management")
-        st.write("• Hardware & Software Troubleshooting")
-        st.write("• Administrasi Basis Data & Keamanan Sistem")
-        st.write("• Public Speaking & Technical End-User Training")
+    q_col1, q_col2, q_col3, q_col4 = st.columns(4)
+    quick_choice = None
+    with q_col1:
+        if st.button("💼 Ketersediaan Kerja"):
+            quick_choice = "Apakah Abdurrahman siap bekerja Full-Time?"
+    with q_col2:
+        if st.button("🧠 Riset ARC Prize"):
+            quick_choice = "Jelaskan riset ARC Prize 2026 yang dikembangkan"
+    with q_col3:
+        if st.button("🛠️ Tech Stack"):
+            quick_choice = "Apa keahlian dan tech stack utamanya?"
+    with q_col4:
+        if st.button("🏫 Pengalaman Kerja"):
+            quick_choice = "Ceritakan pengalaman kerja di Adz-Dzikro (September 2025 - Juli 2026)"
+
+    if "chat_history" not in st.session_state:
+        st.session_state.chat_history = [
+            {"role": "assistant", "content": "Halo! Saya adalah **Aman AI Assistant**. Saya siap menjawab pertanyaan apapun mengenai profil, riset ARC Prize 2026, tech stack, pengalaman kerja, atau ketersediaan kerja Abdurrahman Assegaf.", "sources": ["BIODATA_LENGKAP.md", "CV"]}
+        ]
+
+    for msg in st.session_state.chat_history:
+        with st.chat_message(msg["role"], avatar="🧠" if msg["role"] == "assistant" else None):
+            st.markdown(msg["content"])
+            if msg.get("sources"):
+                st.caption(f"📚 **Sumber Rujukan:** {', '.join(msg['sources'])}")
+
+    user_input = st.chat_input("Tanyakan apa saja seputar portofolio & riset...")
+    query_to_process = quick_choice if quick_choice else user_input
+
+    if query_to_process:
+        st.session_state.chat_history.append({"role": "user", "content": query_to_process})
+        with st.chat_message("user"):
+            st.markdown(query_to_process)
+
+        q_lower = query_to_process.lower()
+        if any(w in q_lower for w in ["siap kerja", "ketersediaan", "available", "full-time", "rekrut", "jadwal", "kuliah ut"]):
+            reply = (
+                "Berdasarkan data profil terverifikasi (**BIODATA_LENGKAP.md** & **CV**):\n\n"
+                "Abdurrahman Assegaf saat ini **sangat siap dan terbuka untuk peluang kerja Full-Time** "
+                "(baik Onsite/WFO di area Palembang dan sekitarnya, Hybrid, maupun Remote secara global) mulai waktu yang dibutuhkan perusahaan.\n\n"
+                "**Struktur Perkuliahan S1 Sains Data di Universitas Terbuka (Semester 5):**\n"
+                "- Seluruh sistem pembelajaran UT diselenggarakan secara **Pendidikan Jarak Jauh (PJJ) / Online Asynchronous** tanpa absensi tatap muka di jam kerja kantor.\n"
+                "- Aktivitas belajar mandiri dilakukan secara fleksibel pada malam hari atau akhir pekan, sehingga **100% jam kerja siang hari (08:00 – 17:00 / shift operasional) sepenuhnya didedikasikan untuk pekerjaan di perusahaan**."
+            )
+            sources = ["BIODATA_LENGKAP.md", "cv_abdurrahman_assegaf.html"]
+
+        elif any(w in q_lower for w in ["arc", "neuro-symbolic", "dsl", "primitives", "reflexion", "grid reasoning", "puzzle"]):
+            reply = (
+                "Berdasarkan naskah riset resmi (**paper_draft_static_grid_reasoning.md**):\n\n"
+                "### 🧠 Arsitektur Dual-System Neuro-Symbolic (ARC Prize 2026)\n"
+                "1. **System 1 (Deterministic Fast Path / DSL Primitives):**\n"
+                "   - Berisi 12+ operator spasial murni (`apply_gravity`, `fill_enclosed_regions`, `crop_max_object`, `reflect_symmetry`) yang berjalan secara deterministik (<200ms).\n"
+                "   - Mengeliminasi halusinasi token LLM (*zero-hallucination guarantee*) pada transformasi geometris dasar (~6.25% instant solve pada ARC-AGI-2).\n"
+                "2. **System 2 (Reflexive LLM Program Synthesizer):**\n"
+                "   - Jika System 1 mendeteksi ketidakcocokan pada *training demonstration pairs*, task diserahkan ke System 2 untuk menyusun komposisi program DSL Python dengan loop *reflexion*.\n"
+                "3. **Test-Time Automated Verifier:**\n"
+                "   - Kandidat program diuji terhadap seluruh pasangan contoh. Program hanya dieksekusi jika memperoleh akurasi 100%."
+            )
+            sources = ["paper_draft_static_grid_reasoning.md", "REKAP_SEMUA_PROYEK_DI_PC.md"]
+
+        elif any(w in q_lower for w in ["adz-dzikro", "dzikro", "pengalaman kerja", "pesantren", "guru"]):
+            reply = (
+                "Berdasarkan arsip karir (**BIODATA_LENGKAP.md** & **CV**):\n\n"
+                "### 🏫 Peran di Pondok Pesantren Adz-Dzikro (September 2025 – Juli 2026)\n"
+                "- **IT Support & Infrastruktur Jaringan:** Memelihara stabilitas operasional LAN, Wi-Fi, manajemen bandwidth, dan troubleshooting perangkat keras/lunak kantor dan laboratorium.\n"
+                "- **Tenaga Pengajar & Komunikasi Teknis:** Mengajar kurikulum terstruktur secara interaktif, memimpin evaluasi berkala santri, serta menjembatani komunikasi teknis dengan pihak pengelola dan wali santri."
+            )
+            sources = ["BIODATA_LENGKAP.md", "cv_abdurrahman_assegaf.html"]
+
+        elif any(w in q_lower for w in ["sertifikat", "certificate", "google", "aws", "dicoding", "ibm"]):
+            reply = (
+                "Berdasarkan arsip kredensial (**DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md**):\n\n"
+                "### 🏆 Sertifikasi Resmi Terverifikasi:\n"
+                "1. **Google / Coursera:** Stay Ahead of the AI Curve (`85LVQWY4AHMF`)\n"
+                "2. **Google / Coursera:** Foundations of Cybersecurity (`NEX8JMGB7VC8`)\n"
+                "3. **Dicoding & AWS:** Belajar Dasar Cloud dan Gen AI di AWS (`EYX4Q447JPDL`)\n"
+                "4. **Amazon Web Services:** AWS AI Academy Certificate\n"
+                "5. **Dicoding Indonesia:** Spec-Driven Development dengan Kiro (`N9ZONWNG8XG5`)\n"
+                "6. **IBM:** What is Data Science Professional Certificate\n"
+                "7. **Google Indonesia:** Google DEX - Pengenalan Dasar AI"
+            )
+            sources = ["DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md"]
+
+        elif any(w in q_lower for w in ["sumsel", "investasi", "15,04", "75+", "ekonometrika"]):
+            reply = (
+                "Berdasarkan dokumen (**REKAP_SEMUA_PROYEK_DI_PC.md**):\n\n"
+                "### 📊 Metodologi Analisis Sosio-Ekonomi Sumatera Selatan (2018–2026)\n"
+                "- Mengintegrasikan **75+ dataset resmi BPS/Disnakertrans** mencakup 17 kabupaten/kota.\n"
+                "- Menganalisis korelasi investasi **Rp 15,04 Triliun** dan penyerapan tenaga kerja dengan Python, Pandas, Scikit-Learn, dan regresi panel spasial."
+            )
+            sources = ["REKAP_SEMUA_PROYEK_DI_PC.md"]
+
+        else:
+            reply = (
+                "### 🛠️ Keahlian & Ringkasan Profil Abdurrahman Assegaf:\n\n"
+                "- **Data Science & AI (95%):** Python (NumPy, SciPy, Pandas, Scikit-Learn), Neuro-Symbolic AI, DSL Program Synthesis, Kaggle Benchmarks SDK/CLI, Big Data Analytics.\n"
+                "- **Software Development (92%):** Django, Streamlit, Laravel, PHP, MySQL, SQLite, HTML5, CSS3, JavaScript, Git/GitHub.\n"
+                "- **IT Support & Systems (96%):** LAN/WLAN Networking, Hardware Troubleshooting, System Administration.\n\n"
+                "📱 **Kontak Langsung:** WhatsApp: [+62 896-5447-1125](https://wa.me/6289654471125) | Email: [amanshop328@gmail.com](mailto:amanshop328@gmail.com)"
+            )
+            sources = ["BIODATA_LENGKAP.md", "CV"]
+
+        st.session_state.chat_history.append({"role": "assistant", "content": reply, "sources": sources})
+        with st.chat_message("assistant", avatar="🧠"):
+            st.markdown(reply)
+            st.caption(f"📚 **Sumber Rujukan:** {', '.join(sources)}")
 
 # ==========================================
 # 2. ARC-AGI REASONING LAB
@@ -152,7 +405,6 @@ with tab_arc:
             [0, 0, 0, 0, 0, 0],
             [0, 0, 0, 0, 0, 0]
         ])
-        # Gravity Logic
         h, w = input_mat.shape
         output_mat = np.zeros_like(input_mat)
         for c in range(w):
@@ -256,23 +508,51 @@ with tab_projects:
     
     p1, p2 = st.columns(2)
     with p1:
-        st.markdown("### 🧠 1. ARC Prize 2026 – Static Grid Reasoning")
-        st.caption("**Kategori:** AI Research & Neuro-Symbolic")
-        st.write("Arsitektur Dual-System untuk penalaran spasial ARC-AGI-2. Menggabungkan System 1 (DSL Primitives) untuk solusi instan tanpa halusinasi dengan System 2 (Reflexive LLM Synthesizer) dan integrasi Kaggle Benchmarks SDK.")
-        st.markdown("🔗 [GitHub Repo](https://github.com/AmanSegavo/arc-prize-2026-paper-track) • 📊 [Kaggle Notebook](https://www.kaggle.com/amansegavo)")
+        st.markdown("""
+        <div class="glass-card">
+          <span style="padding:3px 10px; border-radius:9999px; background:rgba(59,130,246,0.15); border:1px solid rgba(59,130,246,0.3); color:#60a5fa; font-size:0.75rem; font-weight:700;">AI & Riset</span>
+          <h3 style="color:#ffffff; margin:10px 0 8px;">🧠 1. ARC Prize 2026 – Static Grid Reasoning</h3>
+          <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">
+            Arsitektur Dual-System untuk penalaran spasial ARC-AGI-2. Menggabungkan System 1 (DSL Primitives) untuk solusi instan tanpa halusinasi dengan System 2 (Reflexive LLM Synthesizer) dan integrasi Kaggle Benchmarks SDK.
+          </p>
+          <p style="font-size:0.8rem; color:#cbd5e1;"><strong>Tech:</strong> Python, NumPy, Neuro-Symbolic DSL, Kaggle Benchmarks SDK</p>
+          <a href="https://github.com/AmanSegavo/arc-prize-2026-paper-track" target="_blank" style="color:#38bdf8; text-decoration:none; font-weight:600; font-size:0.85rem;">GitHub Repository ↗</a>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.markdown("### 💰 3. Smart Financial Management System")
-        st.caption("**Kategori:** Full-Stack & Data Analytics")
-        st.write("Aplikasi analitik keuangan cerdas berbasis Python Streamlit dan SQLite dengan pencatatan transaksi multi-kategori, kalkulator budget otomatis, dan visualisasi grafik interaktif.")
+        st.markdown("""
+        <div class="glass-card">
+          <span style="padding:3px 10px; border-radius:9999px; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.3); color:#c084fc; font-size:0.75rem; font-weight:700;">Full-Stack & Analytics</span>
+          <h3 style="color:#ffffff; margin:10px 0 8px;">💰 3. Smart Financial Management System</h3>
+          <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">
+            Aplikasi analitik keuangan cerdas berbasis Python Streamlit dan SQLite dengan pencatatan transaksi multi-kategori, kalkulator budget otomatis, dan visualisasi grafik interaktif.
+          </p>
+          <p style="font-size:0.8rem; color:#cbd5e1;"><strong>Tech:</strong> Python, Streamlit, SQLite, Pandas, Plotly</p>
+        </div>
+        """, unsafe_allow_html=True)
 
     with p2:
-        st.markdown("### 📊 2. Analisis Sosio-Ekonomi Sumatera Selatan (2018–2026)")
-        st.caption("**Kategori:** Big Data & Econometrics")
-        st.write("Mengolah 75+ dataset resmi BPS/Disnakertrans mengenai korelasi investasi Rp 15,04 Triliun dan penyerapan tenaga kerja di 17 kabupaten/kota menggunakan Python, Pandas, Scikit-Learn, dan Master Dashboard interaktif.")
-        
-        st.markdown("### 🌐 4. Jostru Platform & PPDB Online")
-        st.caption("**Kategori:** Full-Stack Web System")
-        st.write("Web platform responsif berbasis Laravel, PHP, dan MySQL untuk manajemen rekrutmen dan penerimaan santri/siswa baru secara terstruktur.")
+        st.markdown("""
+        <div class="glass-card">
+          <span style="padding:3px 10px; border-radius:9999px; background:rgba(6,182,212,0.15); border:1px solid rgba(6,182,212,0.3); color:#38bdf8; font-size:0.75rem; font-weight:700;">Big Data Analytics</span>
+          <h3 style="color:#ffffff; margin:10px 0 8px;">📊 2. Analisis Sosio-Ekonomi Sumatera Selatan</h3>
+          <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">
+            Mengolah 75+ dataset resmi BPS/Disnakertrans mengenai korelasi investasi Rp 15,04 Triliun dan penyerapan tenaga kerja di 17 kabupaten/kota menggunakan Python, Pandas, Scikit-Learn, dan Master Dashboard interaktif.
+          </p>
+          <p style="font-size:0.8rem; color:#cbd5e1;"><strong>Tech:</strong> Python, Pandas, Scikit-Learn, Regresi Panel, HTML5</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+        st.markdown("""
+        <div class="glass-card">
+          <span style="padding:3px 10px; border-radius:9999px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#34d399; font-size:0.75rem; font-weight:700;">Full-Stack Web</span>
+          <h3 style="color:#ffffff; margin:10px 0 8px;">🌐 4. Jostru Platform &amp; PPDB Online</h3>
+          <p style="color:#94a3b8; font-size:0.88rem; line-height:1.5;">
+            Web platform responsif berbasis Laravel, PHP, dan MySQL untuk manajemen rekrutmen dan penerimaan santri/siswa baru secara terstruktur.
+          </p>
+          <p style="font-size:0.8rem; color:#cbd5e1;"><strong>Tech:</strong> PHP, Laravel, MySQL, Bootstrap, REST API</p>
+        </div>
+        """, unsafe_allow_html=True)
 
 # ==========================================
 # 4. SERTIFIKASI RESMI
@@ -293,140 +573,89 @@ with tab_certs:
     c_cols = st.columns(2)
     for idx, (title, issuer, cred_id, year) in enumerate(cert_list):
         with c_cols[idx % 2]:
-            st.markdown(f"#### ✔ {title}")
-            st.write(f"**Penerbit:** {issuer} | **Tahun:** {year}")
-            st.code(f"ID Kredensial: {cred_id}", language="text")
-            st.markdown("---")
+            st.markdown(f"""
+            <div class="glass-card">
+              <span style="padding:3px 10px; border-radius:9999px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#34d399; font-size:0.75rem; font-weight:700;">✔ {issuer}</span>
+              <h4 style="color:#ffffff; margin:10px 0 6px;">{title}</h4>
+              <p style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:#38bdf8; margin:0 0 6px;">ID: {cred_id}</p>
+              <p style="font-size:0.78rem; color:#94a3b8; margin:0;">Tahun Terbit: {year}</p>
+            </div>
+            """, unsafe_allow_html=True)
 
 # ==========================================
 # 5. CURRICULUM VITAE (ATS)
 # ==========================================
 with tab_cv:
     st.markdown("## 📄 Curriculum Vitae (ATS-Friendly 1 Lembar A4)")
-    st.markdown(
-        "Format standar internasional yang dioptimalkan untuk sistem seleksi rekrutmen ATS (*Applicant Tracking System*)."
-    )
-
-    cv_lang = st.radio("Pilih Bahasa CV:", ["🇮🇩 Bahasa Indonesia", "🇬🇧 English"], horizontal=True)
+    
+    cv_lang = st.radio("Pilih Bahasa Dokumen:", ["🇮🇩 Bahasa Indonesia", "🇬🇧 English"], horizontal=True)
     
     if "Indonesia" in cv_lang:
         st.markdown("""
-        ### **ABDURRAHMAN ASSEGAF**
-        **Data Scientist & AI Researcher | Mahasiswa S1 Sains Data**  
-        Palembang, Sumatera Selatan | 📞 0896-5447-1125 | ✉️ amanshop328@gmail.com  
-        [LinkedIn](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/) | [GitHub](https://github.com/AmanSegavo) | [Kaggle](https://www.kaggle.com/amansegavo)
+        <div class="glass-card" style="background:#ffffff !important; color:#0f172a !important; line-height:1.5;">
+          <h2 style="color:#0f172a; margin-bottom:2px; font-weight:800;">ABDURRAHMAN ASSEGAF</h2>
+          <p style="font-size:0.9rem; color:#334155; font-weight:600; margin-bottom:8px;">Data Scientist &amp; AI Researcher | Mahasiswa S1 Sains Data</p>
+          <p style="font-size:0.82rem; color:#475569; margin-bottom:14px;">Palembang, Sumatera Selatan &bull; 0896-5447-1125 &bull; amanshop328@gmail.com &bull; linkedin.com/in/abdurrahman-assegaf-bba50834a</p>
+          
+          <hr style="border-color:#cbd5e1; margin:12px 0;">
+          <h4 style="color:#0f172a; margin-bottom:6px; font-size:0.95rem;">RINGKASAN PROFESIONAL</h4>
+          <p style="font-size:0.84rem; color:#334155;">Mahasiswa aktif S1 Sains Data (Semester 5) Universitas Terbuka dengan keahlian mendalam pada Machine Learning, analisis data spasial (ARC Prize 2026), dan pengolahan Big Data (75+ dataset BPS Sumsel). Berpengalaman sebagai Tenaga Pengajar &amp; IT Support di Pondok Pesantren Adz-Dzikro. <strong>Tersedia 100% untuk peluang kerja Full-Time (Onsite / WFO Palembang, Hybrid, atau Remote).</strong></p>
 
-        ---
-        #### **RINGKASAN PROFESIONAL**
-        Mahasiswa aktif S1 Sains Data (Semester 5) Universitas Terbuka dengan keahlian mendalam pada *Machine Learning*, analisis data spasial (*ARC Prize 2026*), dan pengolahan *Big Data* (75+ dataset BPS Sumsel). Berpengalaman sebagai Tenaga Pengajar & IT Support di Pondok Pesantren Adz-Dzikro. **Tersedia 100% untuk peluang kerja Full-Time (Onsite / WFO Palembang, Hybrid, atau Remote).**
+          <hr style="border-color:#cbd5e1; margin:12px 0;">
+          <h4 style="color:#0f172a; margin-bottom:6px; font-size:0.95rem;">PENGALAMAN KERJA &amp; RISET</h4>
+          <p style="font-size:0.86rem; color:#0f172a; margin-bottom:2px;"><strong>Guru / Tenaga Pengajar &amp; IT Support</strong> &bull; Pondok Pesantren Adz-Dzikro <em>(Sep 2025 – Jul 2026)</em></p>
+          <ul style="font-size:0.82rem; color:#334155; margin-bottom:8px; padding-left:18px;">
+            <li>Mengelola operasional infrastruktur jaringan LAN/Wi-Fi dan troubleshooting perangkat keras/lunak kantor.</li>
+            <li>Mengamankan dan mengelola administrasi basis data santri serta pelaporan digital lembaga.</li>
+          </ul>
 
-        #### **PENGALAMAN KERJA & RISET**
-        - **Guru / Tenaga Pengajar & IT Support** | Pondok Pesantren Adz-Dzikro (*Sep 2025 – Jul 2026*)
-          - Mengelola jaringan LAN/Wi-Fi, troubleshooting perangkat keras/lunak kantor, dan administrasi basis data santri.
-          - Mengajar kurikulum terstruktur serta memimpin evaluasi berkala santri.
-        - **Lead AI Researcher** | ARC Prize 2026 (*2024 – Sekarang*)
-          - Merancang arsitektur Dual-System Neuro-Symbolic DSL untuk penalaran matriks 2D tanpa halusinasi.
+          <p style="font-size:0.86rem; color:#0f172a; margin-bottom:2px;"><strong>Lead AI Researcher</strong> &bull; ARC Prize 2026 <em>(2024 – Sekarang)</em></p>
+          <ul style="font-size:0.82rem; color:#334155; margin-bottom:8px; padding-left:18px;">
+            <li>Merancang arsitektur Dual-System Neuro-Symbolic DSL untuk penalaran matriks 2D tanpa halusinasi.</li>
+            <li>Mengintegrasikan Kaggle Benchmarks SDK/CLI untuk benchmarking otomatis.</li>
+          </ul>
 
-        #### **PENDIDIKAN**
-        - **S1 Sains Data (Semester 5 Aktif)** | Universitas Terbuka Palembang (*2023 – Sekarang*)
-        """)
+          <hr style="border-color:#cbd5e1; margin:12px 0;">
+          <h4 style="color:#0f172a; margin-bottom:6px; font-size:0.95rem;">PENDIDIKAN</h4>
+          <p style="font-size:0.86rem; color:#0f172a; margin-bottom:2px;"><strong>S1 Sains Data (Semester 5 Aktif)</strong> &bull; Universitas Terbuka Palembang <em>(2023 – Sekarang)</em></p>
+          <p style="font-size:0.82rem; color:#334155;">Sistem Pembelajaran Jarak Jauh (PJJ) / Online — 100% Fleksibel untuk Bekerja Penuh Waktu (Full-Time).</p>
+        </div>
+        """, unsafe_allow_html=True)
     else:
         st.markdown("""
-        ### **ABDURRAHMAN ASSEGAF**
-        **Data Scientist & AI Researcher | Undergraduate Data Science**  
-        Palembang, Indonesia | 📞 +62 896-5447-1125 | ✉️ amanshop328@gmail.com  
-        [LinkedIn](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/) | [GitHub](https://github.com/AmanSegavo) | [Kaggle](https://www.kaggle.com/amansegavo)
+        <div class="glass-card" style="background:#ffffff !important; color:#0f172a !important; line-height:1.5;">
+          <h2 style="color:#0f172a; margin-bottom:2px; font-weight:800;">ABDURRAHMAN ASSEGAF</h2>
+          <p style="font-size:0.9rem; color:#334155; font-weight:600; margin-bottom:8px;">Data Scientist &amp; AI Researcher | Undergraduate Data Science</p>
+          <p style="font-size:0.82rem; color:#475569; margin-bottom:14px;">Palembang, Indonesia &bull; +62 896-5447-1125 &bull; amanshop328@gmail.com &bull; linkedin.com/in/abdurrahman-assegaf-bba50834a</p>
+          
+          <hr style="border-color:#cbd5e1; margin:12px 0;">
+          <h4 style="color:#0f172a; margin-bottom:6px; font-size:0.95rem;">EXECUTIVE SUMMARY</h4>
+          <p style="font-size:0.84rem; color:#334155;">Active 5th-semester Data Science undergraduate with expertise in Machine Learning, 2D Spatial Grid Reasoning (ARC Prize 2026), and Big Data analytics (75+ BPS datasets). Experienced in IT support and teaching at Adz-Dzikro Islamic Boarding School. <strong>100% Available for Immediate Full-Time Roles (Onsite Palembang / Remote / Hybrid).</strong></p>
 
-        ---
-        #### **EXECUTIVE SUMMARY**
-        Active 5th-semester Data Science undergraduate with expertise in Machine Learning, 2D Spatial Grid Reasoning (ARC Prize 2026), and Big Data analytics (75+ BPS datasets). Experienced in IT support and teaching at Adz-Dzikro Islamic Boarding School. **100% Available for Immediate Full-Time Roles (Onsite Palembang / Remote / Hybrid).**
+          <hr style="border-color:#cbd5e1; margin:12px 0;">
+          <h4 style="color:#0f172a; margin-bottom:6px; font-size:0.95rem;">WORK &amp; RESEARCH EXPERIENCE</h4>
+          <p style="font-size:0.86rem; color:#0f172a; margin-bottom:2px;"><strong>Instructor &amp; IT Support Specialist</strong> &bull; Pondok Pesantren Adz-Dzikro <em>(Sep 2025 – Jul 2026)</em></p>
+          <ul style="font-size:0.82rem; color:#334155; margin-bottom:8px; padding-left:18px;">
+            <li>Maintained LAN/Wi-Fi network infrastructure, hardware/software diagnostic, and digital database administration.</li>
+          </ul>
 
-        #### **WORK & RESEARCH EXPERIENCE**
-        - **Instructor & IT Support Specialist** | Pondok Pesantren Adz-Dzikro (*Sep 2025 – Jul 2026*)
-          - Maintained LAN/Wi-Fi network infrastructure, hardware/software diagnostic, and digital database administration.
-        - **Lead AI Researcher** | ARC Prize 2026 (*2024 – Present*)
-          - Developed Dual-System Neuro-Symbolic DSL solver with zero-hallucination guarantees.
+          <p style="font-size:0.86rem; color:#0f172a; margin-bottom:2px;"><strong>Lead AI Researcher</strong> &bull; ARC Prize 2026 <em>(2024 – Present)</em></p>
+          <ul style="font-size:0.82rem; color:#334155; margin-bottom:8px; padding-left:18px;">
+            <li>Developed Dual-System Neuro-Symbolic DSL solver with zero-hallucination guarantees.</li>
+            <li>Integrated Kaggle Benchmarks SDK/CLI for automated model benchmarking.</li>
+          </ul>
 
-        #### **EDUCATION**
-        - **B.S. in Data Science (Active 5th Sem)** | Universitas Terbuka Palembang (*2023 – Present*)
-        """)
+          <hr style="border-color:#cbd5e1; margin:12px 0;">
+          <h4 style="color:#0f172a; margin-bottom:6px; font-size:0.95rem;">EDUCATION</h4>
+          <p style="font-size:0.86rem; color:#0f172a; margin-bottom:2px;"><strong>B.S. in Data Science (Active 5th Sem)</strong> &bull; Universitas Terbuka Palembang <em>(2023 – Present)</em></p>
+          <p style="font-size:0.82rem; color:#334155;">Distance Learning Curriculum — 100% Flexible for Immediate Full-Time Employment.</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-# ==========================================
-# 6. TANYA AI ASSISTANT
-# ==========================================
-with tab_ai:
-    st.markdown("## 🤖 Aman AI Assistant (Interactive QA)")
-    st.markdown("Tanyakan apa saja seputar portofolio, riset, sertifikasi, atau ketersediaan kerja Abdurrahman Assegaf.")
-
-    quick_prompts = [
-        "Apakah Abdurrahman siap bekerja Full-Time?",
-        "Jelaskan riset ARC Prize 2026 yang dikembangkan",
-        "Apa keahlian dan tech stack utamanya?",
-        "Ceritakan pengalaman kerja di Adz-Dzikro (September 2025 - Juli 2026)",
-        "Apa saja sertifikasi Google dan AWS yang dimiliki?"
-    ]
-
-    selected_prompt = st.selectbox("Pilih Pertanyaan Cepat:", ["-- Ketik Pertanyaan Sendiri --"] + quick_prompts)
-    user_query = st.text_input("Atau Ketik Pertanyaan Anda di sini:", value="" if selected_prompt.startswith("--") else selected_prompt)
-
-    if st.button("🚀 Kirim Pertanyaan ke AI", type="primary") and user_query:
-        q_lower = user_query.lower()
-        st.markdown("---")
-        st.markdown("#### 🤖 Jawaban Aman AI Assistant:")
-
-        if any(w in q_lower for w in ["siap kerja", "ketersediaan", "available", "full-time", "rekrut", "jadwal", "kuliah ut"]):
-            st.write(
-                "**Berdasarkan data profil terverifikasi (BIODATA_LENGKAP.md & CV):**\n\n"
-                "Abdurrahman Assegaf saat ini **sangat siap dan terbuka untuk peluang kerja Full-Time** "
-                "(baik Onsite/WFO di area Palembang dan sekitarnya, Hybrid, maupun Remote secara global) mulai waktu yang dibutuhkan perusahaan.\n\n"
-                "**Struktur Perkuliahan S1 Sains Data di Universitas Terbuka (Semester 5):**\n"
-                "- Seluruh sistem pembelajaran UT diselenggarakan secara **Pendidikan Jarak Jauh (PJJ) / Online Asynchronous** tanpa absensi tatap muka di jam kerja kantor.\n"
-                "- Aktivitas belajar mandiri dilakukan secara fleksibel pada malam hari atau akhir pekan, sehingga **100% jam kerja siang hari (08:00 – 17:00 / shift operasional) sepenuhnya didedikasikan untuk pekerjaan di perusahaan**."
-            )
-            st.caption("📚 *Sumber Rujukan: BIODATA_LENGKAP.md, cv_abdurrahman_assegaf.html*")
-
-        elif any(w in q_lower for w in ["arc", "neuro-symbolic", "dsl", "primitives", "reflexion", "grid reasoning"]):
-            st.write(
-                "**Berdasarkan naskah riset resmi (paper_draft_static_grid_reasoning.md):**\n\n"
-                "### 🧠 Arsitektur Dual-System Neuro-Symbolic (ARC Prize 2026)\n"
-                "1. **System 1 (Deterministic Fast Path / DSL Primitives):**\n"
-                "   - Berisi 12+ operator spasial murni (`apply_gravity`, `fill_enclosed_regions`, `crop_max_object`, `reflect_symmetry`) yang berjalan secara deterministik (<200ms) tanpa halusinasi token.\n"
-                "2. **System 2 (Reflexive LLM Program Synthesizer):**\n"
-                "   - Jika System 1 mendeteksi task kompleks, System 2 menyusun program DSL Python dengan loop *reflexion*.\n"
-                "3. **Test-Time Automated Verifier:**\n"
-                "   - Program hanya dieksekusi pada test grid jika memperoleh akurasi 100% pada semua demonstrasi latih."
-            )
-            st.caption("📚 *Sumber Rujukan: paper_draft_static_grid_reasoning.md, REKAP_SEMUA_PROYEK_DI_PC.md*")
-
-        elif any(w in q_lower for w in ["adz-dzikro", "dzikro", "pengalaman kerja", "pesantren"]):
-            st.write(
-                "**Berdasarkan arsip karir (BIODATA_LENGKAP.md & CV):**\n\n"
-                "### 🏫 Peran di Pondok Pesantren Adz-Dzikro (September 2025 – Juli 2026)\n"
-                "- **IT Support & Infrastruktur Jaringan:** Memelihara stabilitas LAN/Wi-Fi, manajemen bandwidth, troubleshooting hardware/software, dan pengamanan database administrasi santri.\n"
-                "- **Tenaga Pengajar & Komunikasi Teknis:** Mengajar kurikulum terstruktur secara interaktif, memimpin evaluasi berkala, serta menjembatani komunikasi teknis dengan pihak pengelola dan wali santri."
-            )
-            st.caption("📚 *Sumber Rujukan: BIODATA_LENGKAP.md, cv_abdurrahman_assegaf.html*")
-
-        elif any(w in q_lower for w in ["sertifikat", "certificate", "google", "aws", "dicoding", "ibm"]):
-            st.write(
-                "**Berdasarkan arsip kredensial (DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md):**\n\n"
-                "Abdurrahman memiliki sertifikasi resmi terverifikasi:\n"
-                "1. Google Stay Ahead of the AI Curve (`85LVQWY4AHMF`)\n"
-                "2. Google Foundations of Cybersecurity (`NEX8JMGB7VC8`)\n"
-                "3. Dicoding & AWS Belajar Dasar Cloud dan Gen AI di AWS (`EYX4Q447JPDL`)\n"
-                "4. AWS AI Academy Certificate\n"
-                "5. Dicoding Spec-Driven Development dengan Kiro (`N9ZONWNG8XG5`)\n"
-                "6. IBM What is Data Science Professional Certificate\n"
-                "7. Google DEX - Pengenalan Dasar AI"
-            )
-            st.caption("📚 *Sumber Rujukan: DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md*")
-
-        else:
-            st.write(
-                "### 🛠️ Ringkasan Kompetensi Utama:\n"
-                "- **Data Science & AI (95%):** Python, NumPy, Pandas, Scikit-Learn, Neuro-Symbolic AI, DSL Program Synthesis, Big Data Analysis.\n"
-                "- **Software Dev (92%):** Django, Streamlit, Laravel, PHP, MySQL, SQLite, HTML5/CSS3/JS, Git/GitHub.\n"
-                "- **IT Support & Systems (96%):** Networking LAN/WLAN, Troubleshooting Hardware/Software, Data Management.\n"
-                "- **Kontak:** WhatsApp: +62 896-5447-1125 | Email: amanshop328@gmail.com"
-            )
-            st.caption("📚 *Sumber Rujukan: BIODATA_LENGKAP.md, REKAP_SEMUA_PROYEK_DI_PC.md*")
+# FOOTER
+st.markdown("""
+<div style="text-align: center; margin-top: 40px; padding: 24px 0 10px; border-top: 1px solid rgba(255,255,255,0.08); color: #64748b; font-size: 0.85rem;">
+  <p>&copy; 2026 <strong>Abdurrahman Assegaf (Aman Segavo)</strong> &bull; Data Science &amp; AI Research Hub.</p>
+  <p style="margin-top: 4px; font-size: 0.78rem;">Palembang, Sumatera Selatan &bull; amanshop328@gmail.com &bull; +62 896-5447-1125</p>
+</div>
+""", unsafe_allow_html=True)
