@@ -1,0 +1,111 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Abdurrahman Assegaf - Portfolio &amp; AI Research Hub{% endblock %}</title>
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Master Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="{% url 'home' %}" class="brand-logo">
+        <div class="logo-badge">A</div>
+        <span>Abdurrahman Assegaf</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Beranda</a></li>
+        <li><a href="{% url 'projects' %}" class="nav-link {% if request.resolver_match.url_name == 'projects' %}active{% endif %}">Proyek &amp; Riset</a></li>
+        <li><a href="{% url 'arc_lab' %}" class="nav-link {% if request.resolver_match.url_name == 'arc_lab' %}active{% endif %}">🧠 AI Reasoning Lab</a></li>
+        <li><a href="{% url 'certifications' %}" class="nav-link {% if request.resolver_match.url_name == 'certifications' %}active{% endif %}">Sertifikasi</a></li>
+        <li><a href="{% url 'cv_view' %}" class="nav-link {% if request.resolver_match.url_name == 'cv_view' %}active{% endif %}">📄 CV (ATS)</a></li>
+        <li>
+          <a href="#ai-assistant" id="nav-ai-btn" class="btn-ai-nav">
+            <span>✨</span> Tanya AI Assistant
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main>
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- FLOATING AI ASSISTANT TRIGGER & DRAWER WIDGET -->
+  <button id="ai-trigger-btn" class="ai-trigger-btn" title="Tanya AI seputar profil, riset, atau ketersediaan kerja">
+    <span>🤖</span>
+    <span>Aman AI Assistant</span>
+  </button>
+
+  <div id="ai-drawer" class="ai-drawer" style="width: 440px; height: 600px;">
+    <!-- CLEAN SLEEK DRAWER HEADER -->
+    <div class="ai-drawer-header">
+      <div class="ai-header-info">
+        <div class="ai-avatar">🧠</div>
+        <div class="ai-header-text">
+          <h4>Aman AI Assistant</h4>
+          <p id="rag-status-badge">&bull; 🟢 Online &bull; Live PC Knowledge Base</p>
+        </div>
+      </div>
+      
+      <button id="btn-close-ai" class="btn-close-ai" title="Tutup Chat">&times;</button>
+    </div>
+
+    <!-- CHAT BODY -->
+    <div id="ai-chat-body" class="ai-chat-body">
+      <div class="chat-bubble bubble-ai">
+        Halo! Saya adalah <strong>Aman AI Assistant</strong>. Saya siap menjawab pertanyaan apapun seputar profil, riset <strong>ARC Prize 2026</strong>, keahlian teknis, pengalaman kerja, atau ketersediaan kerja <strong>Abdurrahman Assegaf</strong>.
+      </div>
+      <div class="quick-prompts">
+        <div class="quick-chip" data-prompt="Apakah Abdurrahman siap bekerja Full-Time?">💼 Ketersediaan Kerja</div>
+        <div class="quick-chip" data-prompt="Jelaskan riset ARC Prize 2026 yang dikembangkan">🧠 Riset ARC Prize</div>
+        <div class="quick-chip" data-prompt="Apa keahlian dan tech stack utamanya?">🛠️ Tech Stack</div>
+        <div class="quick-chip" data-prompt="Ceritakan pengalaman kerja di Adz-Dzikro">🏫 Pengalaman Kerja</div>
+        <div class="quick-chip" data-prompt="Bagaimana kontak WhatsApp & Email langsung?">📱 Kontak Langsung</div>
+      </div>
+    </div>
+
+    <!-- INPUT AREA -->
+    <div class="ai-chat-input-area">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Tanyakan apa saja seputar portofolio & riset..." autocomplete="off">
+      <button id="btn-send-chat" class="btn-send-chat">Kirim</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 <strong>Abdurrahman Assegaf (Aman Segavo)</strong> &bull; Data Science &amp; AI Research Hub.</p>
+      <p style="margin-top: 8px; font-size: 0.82rem;">
+        Palembang, Sumatera Selatan &bull; <a href="mailto:amanshop328@gmail.com">amanshop328@gmail.com</a> &bull; 
+        <a href="https://github.com/AmanSegavo" target="_blank">GitHub</a> &bull; 
+        <a href="https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/" target="_blank">LinkedIn</a> &bull; 
+        <a href="https://www.kaggle.com/amansegavo" target="_blank">Kaggle</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/ai_chat.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+
+</body>
+</html>

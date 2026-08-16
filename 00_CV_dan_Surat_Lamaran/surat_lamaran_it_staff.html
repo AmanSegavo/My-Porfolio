@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Lamaran Kerja - Abdurrahman Assegaf</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #222;
+            background-color: #f3f4f6;
+            line-height: 1.5;
+            font-size: 13.5px;
+        }
+
+        .no-print-bar {
+            background-color: #1e293b;
+            color: #fff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .btn-print {
+            background-color: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-print:hover {
+            background-color: #1d4ed8;
+        }
+
+        .page-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: #fff;
+            padding: 22mm 20mm;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 4px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .applicant-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: 0.5px;
+        }
+
+        .applicant-title {
+            font-size: 13px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            text-align: right;
+            font-size: 12px;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .contact-info a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .meta-section {
+            margin-bottom: 14px;
+            font-size: 13px;
+        }
+
+        .recipient-section {
+            margin-bottom: 14px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .content p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        .key-points {
+            margin: 10px 0 12px 18px;
+        }
+
+        .key-points li {
+            margin-bottom: 6px;
+            text-align: justify;
+        }
+
+        .key-points strong {
+            color: #0f172a;
+        }
+
+        .closing-section {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .signature-block {
+            text-align: left;
+        }
+
+        .signature-space {
+            height: 50px;
+        }
+
+        .signature-name {
+            font-weight: 700;
+            color: #0f172a;
+            text-decoration: underline;
+        }
+
+        /* PRINT SETTINGS */
+        @media print {
+            body {
+                background: none;
+                font-size: 13px;
+                color: #000;
+            }
+
+            .no-print, .no-print-bar {
+                display: none !important;
+            }
+
+            .page-container {
+                margin: 0;
+                padding: 12mm 15mm;
+                box-shadow: none;
+                border-radius: 0;
+                width: 100%;
+                min-height: auto;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 10mm 15mm;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar Navigasi Cetak -->
+    <div class="no-print-bar">
+        <div>
+            <strong>Pratinjau Surat Lamaran Kerja</strong> (Format Siap Cetak A4)
+        </div>
+        <button class="btn-print" onclick="window.print()">
+            🖨️ Cetak / Simpan ke PDF
+        </button>
+    </div>
+
+    <!-- Halaman Dokumen A4 -->
+    <div class="page-container">
+        
+        <!-- Header Profil Pelamar -->
+        <div class="header-info">
+            <div>
+                <div class="applicant-name">ABDURRAHMAN ASSEGAF</div>
+                <div class="applicant-title">IT Infrastructure & Cybersecurity Practitioner</div>
+            </div>
+            <div class="contact-info">
+                <div>GitHub: <a href="https://github.com/AmanSegavo">github.com/AmanSegavo</a></div>
+                <div>Instagram: @segafaman</div>
+                <div>Google Cybersecurity Certified</div>
+            </div>
+        </div>
+
+        <!-- Meta Tanggal & Perihal -->
+        <div class="meta-section">
+            <table style="width: 100%; border: none;">
+                <tr>
+                    <td style="width: 70px;"><strong>Perihal</strong></td>
+                    <td style="width: 10px;">:</td>
+                    <td><strong>Lamaran Pekerjaan – IT Staff</strong></td>
+                    <td style="text-align: right;">15 Agustus 2026</td>
+                </tr>
+                <tr>
+                    <td><strong>Lampiran</strong></td>
+                    <td>:</td>
+                    <td>1 (Satu) Berkas Portofolio & CV</td>
+                    <td></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Tujuan Surat -->
+        <div class="recipient-section">
+            Kepada Yth.<br>
+            <strong>HRD / Tim Rekrutmen</strong><br>
+            Perusahaan Manufaktur<br>
+            Di Tempat
+        </div>
+
+        <!-- Isi Surat -->
+        <div class="content">
+            <p>
+                Dengan hormat,
+            </p>
+            <p>
+                Sehubungan dengan informasi lowongan pekerjaan untuk posisi <strong>IT Staff (Manufacturing Environment)</strong>, melalui surat ini saya bermaksud mengajukan diri untuk bergabung dan berkontribusi dalam menjaga keandalan infrastruktur IT dan kelancaran sistem operasional di perusahaan yang Bapak/Ibu pimpin.
+            </p>
+            <p>
+                Saya merupakan praktisi teknologi informasi dengan kompetensi terverifikasi melalui program sertifikasi resmi <strong>Google Cybersecurity Professional Certificate</strong>, <strong>IBM Data Science</strong>, dan <strong>AWS</strong>. Saya memiliki kemampuan teknis praktis yang selaras langsung dengan kebutuhan operasional perusahaan, antara lain:
+            </p>
+
+            <ul class="key-points">
+                <li>
+                    <strong>Infrastruktur, Hardware & Jaringan:</strong> Terampil dalam perakitan, konfigurasi, instalasi OS (Windows/Linux), pemeliharaan perangkat (PC, laptop, printer, scanner), serta pengelolaan jaringan LAN/WAN, TCP/IP, Wi-Fi, router, dan switch untuk meminimalkan gangguan kerja.
+                </li>
+                <li>
+                    <strong>Dukungan Alur Sistem ERP & Database (SQL):</strong> Memahami alur integrasi bisnis manufaktur (Purchasing, Inventory/Warehouse, Produksi, Finance/Accounting, Sales, HR) serta terbiasa memanfaatkan kueri <strong>SQL</strong> dan <strong>Microsoft Excel</strong> tingkat lanjut untuk audit akurasi data transaksi dan pendampingan <em>end-user</em>.
+                </li>
+                <li>
+                    <strong>Keamanan Data & Pencadangan (Backup):</strong> Berpengalaman menerapkan prinsip <em>Least Privilege</em> (kontrol hak akses data), audit perizinan sistem, dan prosedur pencadangan data rutin guna mengamankan sistem dari akses tidak sah.
+                </li>
+                <li>
+                    <strong>Dokumentasi & Koordinasi:</strong> Teliti dalam pencatatan inventaris aset IT serta memiliki kemampuan komunikasi yang baik dalam mendampingi pengguna maupun berkoordinasi dengan pihak <em>vendor</em> eksternal.
+                </li>
+            </ul>
+
+            <p>
+                Dokumentasi proyek terapan, lab audit jaringan, serta verifikasi sertifikat resmi saya dapat ditinjau secara langsung melalui tautan portofolio: <strong>https://github.com/AmanSegavo</strong>.
+            </p>
+            <p>
+                Saya memiliki integritas tinggi, disiplin, cepat beradaptasi, dan siap bekerja secara optimal di lingkungan manufaktur. Besar harapan saya untuk diberikan kesempatan wawancara guna mendiskusikan kontribusi yang dapat saya berikan. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.
+            </p>
+        </div>
+
+        <!-- Penutup & Tanda Tangan -->
+        <div class="closing-section">
+            <div></div>
+            <div class="signature-block">
+                Hormat saya,
+                <div class="signature-space"></div>
+                <div class="signature-name">Abdurrahman Assegaf</div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

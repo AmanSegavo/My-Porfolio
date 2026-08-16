@@ -1,0 +1,423 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Master Portfolio Hub &amp; Arsip Terpadu - Abdurrahman Assegaf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-card: rgba(18, 24, 38, 0.75);
+      --bg-card-hover: rgba(28, 38, 58, 0.9);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-purple: #8b5cf6;
+      --accent-amber: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --gradient-brand: linear-gradient(135deg, #3b82f6 0%, #06b6d4 50%, #8b5cf6 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 30px 20px;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(59, 130, 246, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .hero {
+      text-align: center;
+      padding: 30px 20px 40px;
+      position: relative;
+    }
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero p.tagline {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 750px;
+      margin: 0 auto 24px;
+    }
+
+    .contact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+    .chip:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+      color: #ffffff;
+    }
+
+    /* GRID SECTIONS */
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 40px 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+    .section-title span.icon {
+      font-size: 1.5rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent-blue);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(59, 130, 246, 0.4);
+      background: var(--bg-card-hover);
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+    }
+    .card:hover::before {
+      opacity: 1;
+    }
+    .card.primary-card::before {
+      background: var(--gradient-brand);
+      opacity: 1;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      flex-grow: 1;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+    }
+
+    /* CERTIFICATE LIST */
+    .cert-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cert-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      transition: all 0.2s;
+    }
+    .cert-item:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-card-hover);
+      transform: translateX(4px);
+    }
+    .cert-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 20px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="badge-status">
+        <span class="pulse-dot"></span>
+        Terbuka untuk Peluang Kerja (Full-Time / Onsite / Remote)
+      </div>
+      <h1>ABDURRAHMAN ASSEGAF</h1>
+      <p class="tagline">Data Scientist &bull; AI &amp; Neuro-Symbolic Researcher &bull; Full-Stack &amp; Python Developer &bull; IT Support Specialist</p>
+      
+      <div class="contact-chips">
+        <a href="mailto:amanshop328@gmail.com" class="chip">✉️ amanshop328@gmail.com</a>
+        <a href="https://wa.me/6289654471125" target="_blank" class="chip">📱 +62 896-5447-1125</a>
+        <a href="https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/" target="_blank" class="chip">💼 LinkedIn</a>
+        <a href="https://github.com/AmanSegavo" target="_blank" class="chip">🐙 GitHub</a>
+        <a href="https://www.kaggle.com/amansegavo" target="_blank" class="chip">📊 Kaggle</a>
+        <a href="https://id.jobstreet.com/id/profiles/abdurrahman-assegaf-pnYxbfLKbY" target="_blank" class="chip">📄 Jobstreet</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: CV & SURAT LAMARAN -->
+    <h2 class="section-title"><span class="icon">📄</span> Berkas CV &amp; Lamaran Kerja</h2>
+    <div class="cards-grid">
+      <div class="card primary-card">
+        <div>
+          <h3>Interactive Bilingual CV</h3>
+          <p>Format interaktif lengkap dengan tombol ganti bahasa instan (ID / EN) dan fungsi cetak PDF otomatis 1 halaman presisi.</p>
+        </div>
+        <a href="../00_CV_dan_Surat_Lamaran/cv_abdurrahman_assegaf.html" target="_blank" class="btn-action btn-primary">Buka CV Interaktif ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>CV Bahasa Indonesia (ATS)</h3>
+          <p>Format 1 lembar standar Applicant Tracking System (ATS) berbahasa Indonesia, siap dicetak langsung ke PDF.</p>
+        </div>
+        <a href="../00_CV_dan_Surat_Lamaran/cv_abdurrahman_assegaf_id.html" target="_blank" class="btn-action btn-secondary">Buka CV Indonesia ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>CV English (1-Page ATS)</h3>
+          <p>Professional English resume formatted for international applications and global tech recruiting standards.</p>
+        </div>
+        <a href="../00_CV_dan_Surat_Lamaran/cv_abdurrahman_assegaf_en.html" target="_blank" class="btn-action btn-secondary">Open English CV ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Surat Lamaran Kerja</h3>
+          <p>Template surat lamaran kerja resmi untuk posisi IT Support, Software Developer, dan Data Analyst.</p>
+        </div>
+        <a href="../00_CV_dan_Surat_Lamaran/surat_lamaran_it_staff.html" target="_blank" class="btn-action btn-secondary">Buka Surat Lamaran ↗</a>
+      </div>
+    </div>
+
+    <!-- SECTION 2: PROYEK UTAMA & RISET -->
+    <h2 class="section-title"><span class="icon">🚀</span> Proyek Unggulan &amp; Riset AI</h2>
+    <div class="cards-grid">
+      <div class="card primary-card">
+        <div>
+          <h3>ARC Prize 2026 Paper Track</h3>
+          <p>Riset Dual-System Neuro-Symbolic DSL Program Synthesis dengan Test-Time Verifier untuk penalaran spasial ARC-AGI.</p>
+        </div>
+        <a href="https://github.com/AmanSegavo/arc-prize-2026-paper-track" target="_blank" class="btn-action btn-primary">Lihat Repositori GitHub ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Kaggle Benchmarks Integration</h3>
+          <p>Evaluasi otomatis performa model bahasa (LLM) pada task penalaran logis menggunakan SDK resmi <code>kaggle-benchmarks</code>.</p>
+        </div>
+        <a href="https://www.kaggle.com/amansegavo/arc-prize-2026-dual-system-solver" target="_blank" class="btn-action btn-secondary">Lihat Kaggle Notebook ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Analisis Sosio-Ekonomi Sumsel</h3>
+          <p>Analisis 75+ dataset resmi BPS mengenai korelasi investasi Rp 15,04 Triliun dan tenaga kerja 17 kab/kota Sumatera Selatan.</p>
+        </div>
+        <a href="file:///D:/Analisis%20data%20Financial%20Sumatera%20Selatan/" target="_blank" class="btn-action btn-secondary">Buka Folder Analisis ↗</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Jostru Community Platform</h3>
+          <p>Platform sistem informasi web berbasis Laravel, PHP, Tailwind CSS, dan integrasi prompt artificial intelligence.</p>
+        </div>
+        <a href="file:///D:/Jostru%20Community%20Sistem/" target="_blank" class="btn-action btn-secondary">Buka Folder Jostru ↗</a>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SERTIFIKAT RESMI -->
+    <h2 class="section-title"><span class="icon">🏆</span> Sertifikat &amp; Kredensial Pelatihan</h2>
+    <div class="cert-list">
+      <a href="../02_Sertifikat_dan_Pelatihan/Google - Stay Ahead of the AI Curve.pdf" target="_blank" class="cert-item">
+        <div>
+          <strong>Stay Ahead of the AI Curve</strong>
+          <div class="cert-meta">Google / Coursera &bull; ID: <code>85LVQWY4AHMF</code> (Juli 2026)</div>
+        </div>
+        <span class="btn-action btn-secondary" style="width: auto; padding: 6px 14px;">Buka PDF ↗</span>
+      </a>
+
+      <a href="../02_Sertifikat_dan_Pelatihan/Course 1 - Foundations of Cybersecurity (Google).pdf" target="_blank" class="cert-item">
+        <div>
+          <strong>Foundations of Cybersecurity</strong>
+          <div class="cert-meta">Google / Coursera &bull; ID: <code>NEX8JMGB7VC8</code> (Juli 2026)</div>
+        </div>
+        <span class="btn-action btn-secondary" style="width: auto; padding: 6px 14px;">Buka PDF ↗</span>
+      </a>
+
+      <a href="../02_Sertifikat_dan_Pelatihan/Dicoding - Belajar Dasar Cloud dan Gen AI di AWS.pdf" target="_blank" class="cert-item">
+        <div>
+          <strong>Belajar Dasar Cloud dan Gen AI di AWS</strong>
+          <div class="cert-meta">Dicoding &amp; AWS &bull; ID: <code>EYX4Q447JPDL</code> (Juli 2026)</div>
+        </div>
+        <span class="btn-action btn-secondary" style="width: auto; padding: 6px 14px;">Buka PDF ↗</span>
+      </a>
+
+      <a href="../02_Sertifikat_dan_Pelatihan/Dicoding - Spec-Driven Development dengan Kiro.pdf" target="_blank" class="cert-item">
+        <div>
+          <strong>Spec-Driven Development dengan Kiro</strong>
+          <div class="cert-meta">Dicoding Indonesia &bull; ID: <code>N9ZONWNG8XG5</code> (Juli 2026)</div>
+        </div>
+        <span class="btn-action btn-secondary" style="width: auto; padding: 6px 14px;">Buka PDF ↗</span>
+      </a>
+
+      <a href="../02_Sertifikat_dan_Pelatihan/IBM - What is Data Science.pdf" target="_blank" class="cert-item">
+        <div>
+          <strong>What is Data Science</strong>
+          <div class="cert-meta">IBM &bull; Coursera Verified Certificate</div>
+        </div>
+        <span class="btn-action btn-secondary" style="width: auto; padding: 6px 14px;">Buka PDF ↗</span>
+      </a>
+
+      <a href="../02_Sertifikat_dan_Pelatihan/AWS - AI Academy Certificate.png" target="_blank" class="cert-item">
+        <div>
+          <strong>AWS AI Academy Certificate</strong>
+          <div class="cert-meta">Amazon Web Services &bull; Official Credential</div>
+        </div>
+        <span class="btn-action btn-secondary" style="width: auto; padding: 6px 14px;">Buka Gambar ↗</span>
+      </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>&copy; 2026 Abdurrahman Assegaf (Aman Segavo). Seluruh data tersimpan aman di <code>D:\Portofolio_Abdurrahman_Assegaf\</code></p>
+    </footer>
+  </div>
+
+</body>
+</html>
