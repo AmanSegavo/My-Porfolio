@@ -224,7 +224,7 @@ with col_h2:
 st.markdown("""
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 32px; padding: 20px; background: rgba(18, 24, 38, 0.75); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; text-align: center;">
   <div>
-    <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8;">7+</div>
+    <div style="font-size: 1.8rem; font-weight: 800; color: #38bdf8;">13+</div>
     <div style="font-size: 0.78rem; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Sertifikasi Resmi</div>
   </div>
   <div>
@@ -340,15 +340,24 @@ with tab_ai:
 
         elif any(w in q_lower for w in ["sertifikat", "certificate", "google", "aws", "dicoding", "ibm"]):
             reply = (
-                "Berdasarkan arsip kredensial (**DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md**):\n\n"
-                "### 🏆 Sertifikasi Resmi Terverifikasi:\n"
+                "Berdasarkan arsip kredensial resmi (**DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md**):\n\n"
+                "### 🏆 Daftar Lengkap 13+ Sertifikasi Resmi Terverifikasi:\n\n"
+                "**🧠 AI & Data Science:**\n"
                 "1. **Google / Coursera:** Stay Ahead of the AI Curve (`85LVQWY4AHMF`)\n"
-                "2. **Google / Coursera:** Foundations of Cybersecurity (`NEX8JMGB7VC8`)\n"
-                "3. **Dicoding & AWS:** Belajar Dasar Cloud dan Gen AI di AWS (`EYX4Q447JPDL`)\n"
-                "4. **Amazon Web Services:** AWS AI Academy Certificate\n"
-                "5. **Dicoding Indonesia:** Spec-Driven Development dengan Kiro (`N9ZONWNG8XG5`)\n"
-                "6. **IBM:** What is Data Science Professional Certificate\n"
-                "7. **Google Indonesia:** Google DEX - Pengenalan Dasar AI"
+                "2. **IBM / Coursera:** What is Data Science Professional Certificate (`SEV06F1TUCAD`)\n"
+                "3. **Google Indonesia & Komdigi:** Pengenalan Dasar Artificial Intelligence (DEX 2026)\n"
+                "4. **Komdigi & Google:** Penerapan Artificial Intelligence untuk Produktivitas Digital\n\n"
+                "**🔒 Cybersecurity & Networking:**\n"
+                "5. **Google / Coursera:** Course 1 - Foundations of Cybersecurity (`NEX8JMGB7VC8`)\n"
+                "6. **Google / Coursera:** Course 2 - Play It Safe: Manage Security Risks (`ILX81GZNA3PC`)\n"
+                "7. **Google / Coursera:** Course 3 - Connect & Protect: Networks and Network Security (`KD1HL280OQ03`)\n"
+                "8. **Google / Coursera:** Course 4 - Tools of the Trade: Linux and SQL (`AMUS1WDDC9HK`)\n"
+                "9. **Komdigi & Google:** Intermediate Cybersecurity + AI Essentials\n\n"
+                "**☁️ Cloud, Software Engineering & Soft Skills:**\n"
+                "10. **Dicoding & AWS:** Belajar Dasar Cloud dan Gen AI di AWS (`EYX4Q447JPDL`)\n"
+                "11. **Amazon Web Services (AWS):** AWS AI Academy Certificate\n"
+                "12. **Dicoding Indonesia:** Spec-Driven Development dengan Kiro (`N9ZONWNG8XG5`)\n"
+                "13. **Indosat Ooredoo Hutchison (IDCamp):** Beyond the Code - Soft Skills That Shape Your Tech Career"
             )
             sources = ["DAFTAR_SERTIFIKAT_DAN_KREDENSIAL.md"]
 
@@ -558,29 +567,48 @@ with tab_projects:
 # 4. SERTIFIKASI RESMI
 # ==========================================
 with tab_certs:
-    st.markdown("## 🏆 Sertifikasi & Kredensial Resmi")
+    st.markdown("## 🏆 Sertifikasi & Kredensial Resmi (13+ Terverifikasi)")
+    st.markdown("Seluruh sertifikasi terbitan institusi global terkemuka (Google, AWS, IBM, Dicoding, Komdigi) dengan verifikasi kredensial aktif.")
     
-    cert_list = [
-        ("Stay Ahead of the AI Curve", "Google / Coursera", "85LVQWY4AHMF", "2024"),
-        ("Foundations of Cybersecurity", "Google / Coursera", "NEX8JMGB7VC8", "2024"),
-        ("Belajar Dasar Cloud dan Gen AI di AWS", "Dicoding & AWS", "EYX4Q447JPDL", "2024"),
-        ("AWS AI Academy Certificate", "Amazon Web Services (AWS)", "AWS-ACADEMY-2024", "2024"),
-        ("Spec-Driven Development dengan Kiro", "Dicoding Indonesia", "N9ZONWNG8XG5", "2024"),
-        ("What is Data Science Professional Certificate", "IBM", "IBM-DS-2024", "2024"),
-        ("Google DEX - Pengenalan Dasar AI", "Google Indonesia", "GDEX-AI-2024", "2024")
-    ]
+    cert_categories = {
+        "🧠 AI & Data Science": [
+            ("Stay Ahead of the AI Curve", "Google / Coursera", "85LVQWY4AHMF", "2026", "https://coursera.org/verify/85LVQWY4AHMF"),
+            ("What is Data Science Professional Certificate", "IBM / Coursera", "SEV06F1TUCAD", "2025", "https://coursera.org/verify/SEV06F1TUCAD"),
+            ("Pengenalan Dasar Artificial Intelligence (DEX)", "Google & Komdigi", "21212840840-274/DTA", "2026", ""),
+            ("Penerapan AI untuk Produktivitas Digital", "Google & Komdigi", "21212843840-181/DEX", "2026", ""),
+        ],
+        "🔒 Cybersecurity & Networking": [
+            ("Course 1: Foundations of Cybersecurity", "Google / Coursera", "NEX8JMGB7VC8", "2026", "https://coursera.org/verify/NEX8JMGB7VC8"),
+            ("Course 2: Play It Safe - Manage Security Risks", "Google / Coursera", "ILX81GZNA3PC", "2026", "https://coursera.org/verify/ILX81GZNA3PC"),
+            ("Course 3: Connect & Protect - Networks & Security", "Google / Coursera", "KD1HL280OQ03", "2026", "https://coursera.org/verify/KD1HL280OQ03"),
+            ("Course 4: Tools of the Trade - Linux and SQL", "Google / Coursera", "AMUS1WDDC9HK", "2026", "https://coursera.org/verify/AMUS1WDDC9HK"),
+            ("Intermediate Cybersecurity + AI Essentials", "Google & Komdigi", "21212832840-234/DEX", "2026", ""),
+        ],
+        "☁️ Cloud, Software Engineering & Soft Skills": [
+            ("Belajar Dasar Cloud dan Gen AI di AWS", "Dicoding & AWS", "EYX4Q447JPDL", "2026", "https://dicoding.com/certificates/EYX4Q447JPDL"),
+            ("AWS AI Academy Certificate", "Amazon Web Services (AWS)", "AWS-ACADEMY-2024", "2024", ""),
+            ("Spec-Driven Development dengan Kiro", "Dicoding Indonesia", "N9ZONWNG8XG5", "2026", "https://dicoding.com/certificates/N9ZONWNG8XG5"),
+            ("Beyond the Code: Soft Skills for Tech Career", "Indosat Ooredoo / IDCamp", "IDCAMP-ALUMNI-2026", "2026", "")
+        ]
+    }
     
-    c_cols = st.columns(2)
-    for idx, (title, issuer, cred_id, year) in enumerate(cert_list):
-        with c_cols[idx % 2]:
-            st.markdown(f"""
-            <div class="glass-card">
-              <span style="padding:3px 10px; border-radius:9999px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#34d399; font-size:0.75rem; font-weight:700;">✔ {issuer}</span>
-              <h4 style="color:#ffffff; margin:10px 0 6px;">{title}</h4>
-              <p style="font-family:'JetBrains Mono', monospace; font-size:0.8rem; color:#38bdf8; margin:0 0 6px;">ID: {cred_id}</p>
-              <p style="font-size:0.78rem; color:#94a3b8; margin:0;">Tahun Terbit: {year}</p>
-            </div>
-            """, unsafe_allow_html=True)
+    for cat_title, items in cert_categories.items():
+        st.markdown(f"### {cat_title}")
+        c_cols = st.columns(2)
+        for idx, (title, issuer, cred_id, year, v_url) in enumerate(items):
+            with c_cols[idx % 2]:
+                link_html = f'<a href="{v_url}" target="_blank" style="display:inline-block; margin-top:8px; color:#38bdf8; text-decoration:none; font-size:0.8rem; font-weight:600;">Verifikasi Kredensial ↗</a>' if v_url else '<span style="display:inline-block; margin-top:8px; color:#34d399; font-size:0.8rem; font-weight:600;">✔ Terverifikasi Resmi</span>'
+                st.markdown(f"""
+                <div class="glass-card" style="margin-bottom:14px; padding:18px 20px;">
+                  <span style="padding:3px 10px; border-radius:9999px; background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:#34d399; font-size:0.75rem; font-weight:700;">✔ {issuer}</span>
+                  <h4 style="color:#ffffff; margin:8px 0 4px; font-size:0.98rem;">{title}</h4>
+                  <p style="font-family:'JetBrains Mono', monospace; font-size:0.78rem; color:#38bdf8; margin:0 0 4px;">ID: {cred_id}</p>
+                  <p style="font-size:0.75rem; color:#94a3b8; margin:0;">Tahun Terbit: {year}</p>
+                  {link_html}
+                </div>
+                """, unsafe_allow_html=True)
+        st.markdown("")
+
 
 # ==========================================
 # 5. CURRICULUM VITAE (ATS)
