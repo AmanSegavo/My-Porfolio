@@ -178,10 +178,10 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("### 📱 Hubungi Langsung:")
     st.markdown("📧 [amanshop328@gmail.com](mailto:amanshop328@gmail.com)")
-    st.markdown("💬 [WhatsApp (+62 896-5447-1125)](https://wa.me/6289654471125)")
-    st.markdown("💼 [LinkedIn Profile](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/)")
+    st.markdown("💬 [WhatsApp (+62 896-5447-1125)](https://wa.me/6285111874245)")
+    st.markdown("💼 [LinkedIn Profile](https://www.linkedin.com/in/abdurrahman-assegaf)")
     st.markdown("🐙 [GitHub @AmanSegavo](https://github.com/AmanSegavo)")
-    st.markdown("📊 [Kaggle Profile](https://www.kaggle.com/amansegavo)")
+    st.markdown("📊 [Kaggle Profile](https://www.kaggle.com/amanshop)")
 
 # --- MAIN HERO BANNER ---
 col_h1, col_h2 = st.columns([1.6, 1.4])
