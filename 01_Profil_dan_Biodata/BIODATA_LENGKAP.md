@@ -9,7 +9,7 @@ Isi dokumen ini mengikuti `00_CV_dan_Surat_Lamaran/CV - Abdurrahman Assegaf.pdf`
 - **Ketersediaan:** terbuka untuk kerja penuh waktu (on-site, hybrid, atau remote)
 
 ## Ringkasan
-Praktisi data science, peneliti AI (neuro-symbolic dan evaluasi LLM), dan software developer. Mahasiswa S1 Sains Data Universitas Terbuka Palembang (Semester 5) dan peserta program Data Science & AI Machine Learning Hacktiv8. Berpengalaman dengan Domain-Specific Language (DSL), program synthesis berbasis AI untuk ARC-AGI, evaluasi benchmark LLM (Kaggle Benchmarks SDK), machine learning prediktif, dan dashboard interaktif (Streamlit/Laravel), serta IT support, manajemen sistem, dan edukasi pengguna.
+Praktisi data science, peneliti AI (neuro-symbolic dan evaluasi LLM), dan software developer. Mahasiswa S1 Sains Data Universitas Terbuka Palembang (telah menyelesaikan Semester 5) dan peserta program Data Science & AI Machine Learning Hacktiv8. Berpengalaman dengan Domain-Specific Language (DSL), program synthesis berbasis AI untuk ARC-AGI, evaluasi benchmark LLM (Kaggle Benchmarks SDK), machine learning prediktif, dan dashboard interaktif (Streamlit/Laravel), serta IT support, manajemen sistem, dan edukasi pengguna.
 
 ## Pengalaman kerja
 - **Founder, Jostru Techsolution** (sekarang): merancang platform web dan sistem data otomatis; membangun dengan Laravel dan menganalisis data dengan Python.
@@ -17,7 +17,7 @@ Praktisi data science, peneliti AI (neuro-symbolic dan evaluasi LLM), dan softwa
 
 ## Pendidikan
 - Data Science & AI Machine Learning Program, Hacktiv8 (Jan 2026 – sekarang, online)
-- S1 Sains Data, Universitas Terbuka, Palembang (2023 – sekarang)
+- S1 Sains Data, Universitas Terbuka, Palembang (2023 – sekarang; Semester 5 selesai)
 
 ## Proyek
 - Static Grid Reasoning: pendekatan neuro-symbolic untuk ARC-AGI (ARC Prize 2026 Paper Track, 2024 – sekarang)

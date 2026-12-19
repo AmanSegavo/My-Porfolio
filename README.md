@@ -3,7 +3,9 @@
 **Data Scientist · AI Researcher · Software Developer**
 Palembang, Indonesia · Available for full-time on-site, hybrid or remote roles
 
-Data science practitioner, AI researcher (neuro-symbolic and LLM evaluation) and software developer. Bachelor's student in Data Science (Semester 5, Universitas Terbuka Palembang) and participant in the Hacktiv8 Data Science & AI Machine Learning program. Experienced with domain-specific languages (DSL), AI-based program synthesis for ARC-AGI, LLM benchmark evaluation (Kaggle Benchmarks SDK), predictive machine learning and interactive dashboards (Streamlit/Laravel). Also dedicated to IT support, systems management and user education.
+<a href="https://github.com/AmanSegavo"><img src="assets/icons/github.svg" height="16" alt=""> GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/"><img src="assets/icons/linkedin.svg" height="16" alt=""> LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/amansegavo"><img src="assets/icons/kaggle.svg" height="16" alt=""> Kaggle</a> &nbsp;·&nbsp; <a href="mailto:amanshop328@gmail.com"><img src="assets/icons/envelope.svg" height="16" alt=""> Email</a>
+
+Data science practitioner, AI researcher (neuro-symbolic and LLM evaluation) and software developer. Data Science undergraduate at Universitas Terbuka Palembang (Semester 5 completed) and participant in the Hacktiv8 Data Science & AI Machine Learning program. Experienced with domain-specific languages (DSL), AI-based program synthesis for ARC-AGI, LLM benchmark evaluation (Kaggle Benchmarks SDK), predictive machine learning and interactive dashboards (Streamlit/Laravel). Also dedicated to IT support, systems management and user education.
 
 ## Work experience
 - **Founder, Jostru Techsolution** (Present): designing web platforms and automated data systems; building with Laravel and analyzing data with Python.
@@ -11,7 +13,7 @@ Data science practitioner, AI researcher (neuro-symbolic and LLM evaluation) and
 
 ## Education
 - **Data Science & AI Machine Learning Program**, Hacktiv8 (Jan 2026 – Present, online)
-- **Bachelor of Data Science**, Universitas Terbuka, Palembang (2023 – Present)
+- **Bachelor of Data Science**, Universitas Terbuka, Palembang (2023 – Present; Semester 5 completed)
 
 ## Featured projects
 
@@ -56,8 +58,9 @@ Google Data Analytics Professional Certificate · IBM Python for Data Science, A
 ## About this repository
 - `streamlit_app.py`: portfolio web app (content mirrors the CV; edit the data blocks at the top of the file)
 - `00_CV_dan_Surat_Lamaran/`: CV (PDF is the current version)
+- `assets/icons/`: Font Awesome Free icons used in this README (CC BY 4.0, see the license file there)
 - `02_Sertifikat_dan_Pelatihan/`: certificate files
 - `03_Portofolio_Proyek_dan_Riset/`: project summaries
 
 ## Contact
-[Email](mailto:amanshop328@gmail.com) · [GitHub](https://github.com/AmanSegavo) · [Kaggle](https://www.kaggle.com/amansegavo) · [LinkedIn](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/)
+<a href="https://github.com/AmanSegavo"><img src="assets/icons/github.svg" height="16" alt=""> GitHub</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/"><img src="assets/icons/linkedin.svg" height="16" alt=""> LinkedIn</a> &nbsp;·&nbsp; <a href="https://www.kaggle.com/amansegavo"><img src="assets/icons/kaggle.svg" height="16" alt=""> Kaggle</a> &nbsp;·&nbsp; <a href="mailto:amanshop328@gmail.com"><img src="assets/icons/envelope.svg" height="16" alt=""> Email</a>
