@@ -13,6 +13,79 @@ import base64
 import matplotlib.pyplot as plt
 import matplotlib.colors as mcolors
 
+
+# ==========================================
+# GEMINI: jawaban AI untuk pertanyaan di luar aturan kata kunci.
+# Kunci API dibaca dari st.secrets (Streamlit Cloud: Settings > Secrets), tidak pernah ditulis di kode.
+# ==========================================
+GEMINI_MODELS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"]
+
+
+def _secret(name, default=None):
+    try:
+        if name in st.secrets:
+            return st.secrets[name]
+        if "gemini" in st.secrets and name in st.secrets["gemini"]:
+            return st.secrets["gemini"][name]
+    except Exception:
+        pass
+    return os.environ.get(name, default)
+
+
+def _profile_context():
+    base = os.path.dirname(os.path.abspath(__file__))
+    path = os.path.join(base, "01_Profil_dan_Biodata", "BIODATA_LENGKAP.md")
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            return f.read()[:12000]
+    except OSError:
+        return ""
+
+
+def ask_gemini(question, history):
+    api_key = _secret("GEMINI_API_KEY")
+    if not api_key:
+        return None
+    try:
+        from google import genai
+        from google.genai import types
+    except ImportError:
+        return None
+
+    system = (
+        "Kamu adalah Aman AI Assistant di portofolio Abdurrahman Assegaf. "
+        "Jawab singkat dan sopan, dalam bahasa yang sama dengan pengguna. "
+        "Gunakan HANYA informasi pada KONTEKS di bawah. Jika jawabannya tidak ada di konteks, "
+        "katakan kamu tidak tahu dan arahkan pengguna menghubungi Abdurrahman langsung. "
+        "Jangan mengarang pengalaman, angka, atau klaim.\n\nKONTEKS:\n" + _profile_context()
+    )
+    contents = []
+    for m in history[-7:]:
+        role = "user" if m["role"] == "user" else "model"
+        if not contents and role != "user":
+            continue
+        contents.append(types.Content(role=role, parts=[types.Part(text=m["content"][:1500])]))
+    if not contents:
+        contents = [types.Content(role="user", parts=[types.Part(text=question[:1500])])]
+
+    client = genai.Client(api_key=api_key)
+    custom = _secret("GEMINI_MODEL")
+    for model in ([custom] if custom else []) + GEMINI_MODELS:
+        try:
+            resp = client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=system, temperature=0.3, max_output_tokens=700
+                ),
+            )
+            text = (resp.text or "").strip()
+            if text:
+                return text
+        except Exception as e:
+            print("Gemini error:", model, repr(e)[:300])
+    return None
+
 # Set Page Config
 st.set_page_config(
     page_title="Abdurrahman Assegaf | Portfolio & AI Research Hub",
@@ -379,6 +452,13 @@ with tab_ai:
                 "📱 **Kontak Langsung:** WhatsApp: [+62 896-5447-1125](https://wa.me/6289654471125) | Email: [amanshop328@gmail.com](mailto:amanshop328@gmail.com)"
             )
             sources = ["BIODATA_LENGKAP.md", "CV"]
+            if st.session_state.get("gemini_calls", 0) < 15:
+                st.session_state.gemini_calls = st.session_state.get("gemini_calls", 0) + 1
+                with st.spinner("Aman AI sedang berpikir..."):
+                    ai_reply = ask_gemini(query_to_process, st.session_state.chat_history)
+                if ai_reply:
+                    reply = ai_reply
+                    sources = ["Gemini AI", "BIODATA_LENGKAP.md"]
 
         st.session_state.chat_history.append({"role": "assistant", "content": reply, "sources": sources})
         with st.chat_message("assistant", avatar="🧠"):
