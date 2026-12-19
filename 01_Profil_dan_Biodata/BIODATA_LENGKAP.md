@@ -1,41 +1,29 @@
-﻿# 📋 BIODATA DAN PROFIL LENGKAP
+# Biodata Abdurrahman Assegaf
 
-**Nama Lengkap:** Abdurrahman Assegaf  
-**Nama Panggilan / Alias:** Aman / AmanSegavo  
-**Domisili:** Palembang, Sumatera Selatan, Indonesia  
-**Nomor Telepon / WhatsApp:** 089654471125 (+62 896-5447-1125)  
-**Email Utama:** amanshop328@gmail.com  
-**Status Ketersediaan:** Terbuka untuk Full-Time (Onsite / WFO Palembang & Sekitarnya, Hybrid, atau Remote)  
+Isi dokumen ini mengikuti `00_CV_dan_Surat_Lamaran/CV - Abdurrahman Assegaf.pdf`.
 
----
+- **Nama:** Abdurrahman Assegaf (alias Aman / AmanSegavo)
+- **Domisili:** Palembang, Indonesia
+- **Kontak:** amanshop328@gmail.com · +62 851 1187 4245
+- **Tautan:** [GitHub](https://github.com/AmanSegavo) · [LinkedIn](https://www.linkedin.com/in/abdurrahman-assegaf-bba50834a/) · [Kaggle](https://www.kaggle.com/amansegavo)
+- **Ketersediaan:** terbuka untuk kerja penuh waktu (on-site, hybrid, atau remote)
 
-## 🎯 Ringkasan Keahlian & Spesialisasi
-- **Data Science & AI Engineering:** Neuro-Symbolic AI, Large Language Models (LLM) Program Synthesis & Evaluation, Kaggle Benchmarks SDK/CLI, Machine Learning Prediktif, Big Data Analytics, Statistical Modeling.
-- **Software & Web Development:** Python (NumPy, SciPy, Pandas, Scikit-Learn, Streamlit), PHP (Laravel, CodeIgniter), Vanilla JavaScript, HTML5, CSS3, Database RDBMS & NoSQL (MySQL, SQLite, SQL Server).
-- **IT Infrastructure & Technical Support:** Pengalaman solid dalam troubleshooting hardware/software, manajemen jaringan (LAN, Wi-Fi, VPN, DNS, DHCP), pemeliharaan server lokal & sistem administrasi lembaga.
-- **Edukasi & Soft Skills:** Komunikasi teknis, pelatihan pengguna akhir (*end-user training*), public speaking, problem-solving analitis, Bahasa Indonesia (Native), Bahasa Arab, Bahasa Inggris.
+## Ringkasan
+Praktisi data science, peneliti AI (neuro-symbolic dan evaluasi LLM), dan software developer. Mahasiswa S1 Sains Data Universitas Terbuka Palembang (Semester 5) dan peserta program Data Science & AI Machine Learning Hacktiv8. Berpengalaman dengan Domain-Specific Language (DSL), program synthesis berbasis AI untuk ARC-AGI, evaluasi benchmark LLM (Kaggle Benchmarks SDK), machine learning prediktif, dan dashboard interaktif (Streamlit/Laravel), serta IT support, manajemen sistem, dan edukasi pengguna.
 
----
+## Pengalaman kerja
+- **Founder, Jostru Techsolution** (sekarang): merancang platform web dan sistem data otomatis; membangun dengan Laravel dan menganalisis data dengan Python.
+- **Guru & IT Support, Pondok Pesantren Adz-Dzikro, Palembang** (Sep 2025 – Jul 2026): mengelola operasional IT harian (LAN/Wi-Fi, troubleshooting) dan administrasi data; menyusun kurikulum terstruktur dan menjalankan evaluasi berkala.
 
-## 🎓 Riwayat Pendidikan
-- **Universitas Terbuka (UT) Palembang**
-  - **Program Studi:** S1 Sains Data (Fakultas Sains dan Teknologi)
-  - **Status:** Mahasiswa Aktif (Semester 5) &ndash; Sistem Belajar Jarak Jauh (Fleksibel, siap bekerja Full-Time tanpa mengganggu jam kerja).
-  - **Pencapaian Akademik:**
-    - Analitik Big Data: Nilai A
-    - Machine Learning: Nilai A
-    - Struktur Data: Nilai A
-    - Pengantar Sains Data: Nilai A
-    - Basis Data RDBMS & NoSQL, Pengantar AI, Logika Informatika.
+## Pendidikan
+- Data Science & AI Machine Learning Program, Hacktiv8 (Jan 2026 – sekarang, online)
+- S1 Sains Data, Universitas Terbuka, Palembang (2023 – sekarang)
 
----
+## Proyek
+- Static Grid Reasoning: pendekatan neuro-symbolic untuk ARC-AGI (ARC Prize 2026 Paper Track, 2024 – sekarang)
+- Oil Well Anomaly Detection: analisis IoT industri (Hacktiv8 Milestone 1, 2026)
+- Adzdzikro: sistem informasi akademik (Laravel)
+- Analisis sentimen komentar YouTube tentang konflik Iran–Israel
+- Proyek bootcamp Hacktiv8: prediksi persetujuan KPR Oregon 2023, analisis sentimen dan prediksi rating GTA VI Metacritic, pipeline ETL kendaraan listrik Washington
 
-## 💼 Riwayat Pengalaman Kerja & Riset
-1. **AI Researcher & Lead Developer (Independent Research)**
-   - *Institusi/Proyek:* ARC Prize 2026 Paper Track (2024 – Sekarang)
-   - *Fokus:* Riset *Static Grid Reasoning: Dual-System Neuro-Symbolic Approach for ARC-AGI Solvers*. Integrasi prompt LLM dengan Domain-Specific Language (DSL) deterministik dan test-time automated verifier.
-2. **Guru / Tenaga Pengajar & IT Support**
-   - *Lembaga:* Pondok Pesantren Adz-Dzikro Palembang (September 2025 – Juli 2026)
-   - *Tanggung Jawab:* Pengelolaan infrastruktur IT, jaringan Wi-Fi/LAN, administrasi data santri, pengajaran terstruktur, dan komunikasi dengan wali santri.
-3. **Web Developer & Data Analyst (Freelance / Proyek Independen)**
-   - *Proyek:* Pengembangan sistem informasi terpadu (Laravel/PHP), master dashboard sosio-ekonomi Sumsel, aplikasi manajemen keuangan berbasis Streamlit (2024 – Sekarang).
+Rincian lengkap ada di `README.md` dan `streamlit_app.py`.
