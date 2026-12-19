@@ -3,3 +3,4 @@ numpy>=1.24.0
 matplotlib>=3.7.0
 pillow>=10.0.0
 google-genai
+pypdfium2>=4.30.0

@@ -296,6 +296,8 @@ FA_ICONS = {
     'cloud': ('0 0 576 512', 'M0 336c0 79.5 64.5 144 144 144l304 0c70.7 0 128-57.3 128-128 0-51.6-30.5-96.1-74.5-116.3 6.7-13.1 10.5-28 10.5-43.7 0-53-43-96-96-96-17.7 0-34.2 4.8-48.4 13.1-24.1-45.8-72.2-77.1-127.6-77.1-79.5 0-144 64.5-144 144 0 8 .7 15.9 1.9 23.5-56.9 19.2-97.9 73.1-97.9 136.5z'),
     'flask': ('0 0 448 512', 'M288 0L128 0C110.3 0 96 14.3 96 32s14.3 32 32 32L128 215.5 7.5 426.3C2.6 435 0 444.7 0 454.7 0 486.4 25.6 512 57.3 512l333.4 0c31.6 0 57.3-25.6 57.3-57.3 0-10-2.6-19.8-7.5-28.4L320 215.5 320 64c17.7 0 32-14.3 32-32S337.7 0 320 0L288 0zM192 215.5l0-151.5 64 0 0 151.5c0 11.1 2.9 22.1 8.4 31.8l41.6 72.7-164 0 41.6-72.7c5.5-9.7 8.4-20.6 8.4-31.8z'),
     'terminal': ('0 0 512 512', 'M9.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L146.7 256 9.4 118.6zM224 384l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z'),
+    'file-pdf': ('0 0 576 512', 'M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l80 0 0-112c0-35.3 28.7-64 64-64l176 0 0-165.5c0-17-6.7-33.3-18.7-45.3L290.7 18.7C278.7 6.7 262.5 0 245.5 0L96 0zM357.5 176L264 176c-13.3 0-24-10.7-24-24L240 58.5 357.5 176zM240 380c-11 0-20 9-20 20l0 128c0 11 9 20 20 20s20-9 20-20l0-28 12 0c33.1 0 60-26.9 60-60s-26.9-60-60-60l-32 0zm32 80l-12 0 0-40 12 0c11 0 20 9 20 20s-9 20-20 20zm96-80c-11 0-20 9-20 20l0 128c0 11 9 20 20 20l32 0c28.7 0 52-23.3 52-52l0-64c0-28.7-23.3-52-52-52l-32 0zm20 128l0-88 12 0c6.6 0 12 5.4 12 12l0 64c0 6.6-5.4 12-12 12l-12 0zm88-108l0 128c0 11 9 20 20 20s20-9 20-20l0-44 28 0c11 0 20-9 20-20s-9-20-20-20l-28 0 0-24 28 0c11 0 20-9 20-20s-9-20-20-20l-48 0c-11 0-20 9-20 20z'),
+    'arrow-left': ('0 0 512 512', 'M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 288 480 288c17.7 0 32-14.3 32-32s-14.3-32-32-32l-370.7 0 105.4-105.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z'),
 }
 
 # ======================================================================
@@ -397,6 +399,66 @@ def photo_b64():
 
 
 # ======================================================================
+# NAVIGASI: halaman utama <-> preview CV
+# ======================================================================
+def set_view(view):
+    st.session_state["view"] = view
+
+
+def nav_button(label, key, view, icon_name=None):
+    kwargs = dict(key=key, on_click=set_view, args=(view,), use_container_width=True)
+    try:
+        return st.button(label, icon=icon_name, **kwargs)
+    except TypeError:  # Streamlit lama belum mendukung parameter icon
+        return st.button(label, **kwargs)
+
+
+@st.cache_data(show_spinner="Rendering CV preview...")
+def cv_preview_pages(path_str, mtime):
+    import pypdfium2 as pdfium
+
+    pdf = pdfium.PdfDocument(path_str)
+    pages = []
+    for i in range(len(pdf)):
+        buf = io.BytesIO()
+        pdf[i].render(scale=1.6).to_pil().save(buf, "PNG")
+        pages.append(buf.getvalue())
+    return pages
+
+
+def cv_page():
+    back, download, _ = st.columns([1.3, 1.3, 4])
+    with back:
+        nav_button("Back to portfolio", "cv_back_top", "home", ":material/arrow_back:")
+    with download:
+        if CV_PDF.exists():
+            dl_args = dict(label="Download CV (PDF)", data=CV_PDF.read_bytes(), file_name=CV_PDF.name,
+                           mime="application/pdf", use_container_width=True, key="cv_download")
+            try:
+                st.download_button(icon=":material/download:", **dl_args)
+            except TypeError:
+                st.download_button(**dl_args)
+    section("Curriculum Vitae", "file-pdf")
+    if not CV_PDF.exists():
+        st.warning("The CV file was not found in this repository.")
+        return
+    try:
+        pages = cv_preview_pages(str(CV_PDF), CV_PDF.stat().st_mtime)
+    except Exception:
+        st.info("The preview is not available right now. Please use the download button to open the PDF.")
+        return
+    st.caption(f"Preview of {CV_PDF.name}. Use the button above to download the original PDF.")
+    _, middle, _ = st.columns([1, 3, 1])
+    for number, png in enumerate(pages, 1):
+        middle.image(png, caption=f"Page {number} of {len(pages)}", width=820)
+    nav_button("Back to portfolio", "cv_back_bottom", "home", ":material/arrow_back:")
+
+
+if st.session_state.get("view") == "cv":
+    cv_page()
+    st.stop()
+
+# ======================================================================
 # HERO
 # ======================================================================
 col_photo, col_text = st.columns([1, 4])
@@ -427,12 +489,7 @@ with bar:
     )
 with dl:
     if CV_PDF.exists():
-        dl_args = dict(label="Download CV (PDF)", data=CV_PDF.read_bytes(), file_name=CV_PDF.name,
-                       mime="application/pdf", use_container_width=True)
-        try:
-            st.download_button(icon=":material/download:", **dl_args)
-        except TypeError:  # Streamlit lama belum mendukung parameter icon
-            st.download_button(**dl_args)
+        nav_button("View CV", "view_cv", "cv", ":material/description:")
 
 st.write("")
 tab_about, tab_projects, tab_skills, tab_lab, tab_ai = st.tabs(
