@@ -136,7 +136,7 @@ def render_grid(grid_array: np.ndarray, title: str = ""):
     return fig
 
 # Load Profile Image
-profile_img_path = os.path.join(os.path.dirname(__file__), "profile.jpg")
+profile_img_path = os.path.join(os.path.dirname(__file__), "profile.png")
 profile_base64 = ""
 if os.path.exists(profile_img_path):
     with open(profile_img_path, "rb") as img_f:
